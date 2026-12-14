@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Auditoría FSF sin conexión</title>
+<title>Auditoría FSF</title>
 <meta name="claude:search" content="Herramienta para celular que sirve para auditar en campo los requisitos técnicos (capítulos 5 a 14) de la lista de verificación del estándar Florverde. El auditor busca cualquier requisito por número o palabra, marca Sí, No o NA, escribe o dicta la justificación, registra hallazgos con varias fotos aunque los haga en desorden y anota entrevistas al personal con guías de preguntas por cargo. Tiene lista por capítulos, bandeja de hallazgos, resumen de cumplimiento por nivel y descarga en Excel.">
 <style>
 /* VOICE: herramienta de campo, clara y rápida, para usar con una mano en el invernadero.
@@ -48,7 +48,7 @@ header{position:relative;z-index:20;background:var(--g);color:#fff;padding:10px 
 .chip b{font-weight:700}
 </style>
 <header>
-  <div class="hrow"><h1>Auditoría FSF <small style="font-weight:400;opacity:.85">· cap. 5 a 14 · sin conexión</small></h1>
+  <div class="hrow"><h1>Auditoría FSF <small style="font-weight:400;opacity:.85">· cap. 5 a 14</small></h1>
     <select id="finca" aria-label="Finca"></select><span id="sync">Conectando…</span></div>
   <div class="bar"><i id="barfill"></i></div>
   <div class="stat" id="stat"></div>
@@ -202,7 +202,7 @@ window.FSF_OFFLINE=true;
  window.FSF_BLOBURL=id=>urls[id]||'';
  /* nombre del auditor */
  function askName(){return new Promise(ok=>{let d=document.getElementById('dName');
-   if(!d){d=document.createElement('dialog');d.id='dName';d.innerHTML='<div class="sh"><h2>¿Quién está auditando?</h2></div><div class="sb2"><p class="note" style="font-size:15px">Tu nombre va en cada registro y en el archivo que envías al coordinador.</p><label class="l" for="nmIn">Nombre y apellido</label><input class="in" id="nmIn" autocomplete="name"><div class="row" style="margin-top:16px"><button type="button" class="btn" id="nmOk">Continuar</button></div><p class="note" style="margin-top:14px">Todo se guarda en este celular, sin internet. No borres los datos del navegador hasta enviar el archivo.</p></div>';document.body.appendChild(d)}
+   if(!d){d=document.createElement('dialog');d.id='dName';d.innerHTML='<div class="sh"><h2>¿Quién está auditando?</h2></div><div class="sb2"><p class="note" style="font-size:15px">Tu nombre va en cada registro y en tu informe.</p><label class="l" for="nmIn">Nombre y apellido</label><input class="in" id="nmIn" autocomplete="name"><div class="row" style="margin-top:16px"><button type="button" class="btn" id="nmOk">Continuar</button></div><p class="note" style="margin-top:14px">Todo se guarda en este celular, sin internet. No borres los datos del navegador hasta sacar tu informe.</p></div>';document.body.appendChild(d)}
    const inp=d.querySelector('#nmIn');inp.value=autor;
    d.querySelector('#nmOk').onclick=()=>{const v=inp.value.trim();if(!v){inp.focus();return}autor=v;try{localStorage.setItem('fsf.autor',v)}catch(e){}d.close();ok(v)};
    d.addEventListener('cancel',e=>{if(!autor)e.preventDefault()});d.showModal();setTimeout(()=>inp.focus(),50)})}
